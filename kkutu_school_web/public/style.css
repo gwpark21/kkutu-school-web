@@ -87,3 +87,28 @@ ul#players{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer{text-align:center;color:#9aa2b7;font-size:11px;margin:20px}footer strong{color:#5869e9}
 @media(max-width:720px){.wrap{margin:14px auto}.game-layout{grid-template-columns:1fr}.players-panel{order:2}.main-game{order:1}#players{grid-template-columns:repeat(2,minmax(0,1fr))}.character-picker.compact{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.panel{padding:14px}.hero-header{padding:15px}.brand-mark{width:49px;height:49px;font-size:27px}.hero-header h1{font-size:25px}.game-topbar{align-items:flex-start}.game-clock{display:grid;gap:2px;padding:7px 9px}.game-clock strong{font-size:19px}.room-info{gap:6px}.entry{flex-wrap:wrap}.entry input{flex-basis:100%;width:100%}#players{grid-template-columns:1fr}}
+/* 끄투 스타일 타이머 바 */
+.turn-timer-track {
+  width: 100%;
+  height: 11px;
+  margin: 13px 0 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e4e9f2;
+}
+
+.turn-timer-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #27bd83, #65cf91);
+  transition: width 0.9s linear, background 0.25s ease;
+}
+
+.turn-timer-fill.warning {
+  background: linear-gradient(90deg, #f3b33f, #f5cf61);
+}
+
+.turn-timer-fill.danger {
+  background: linear-gradient(90deg, #e94f5b, #f27a68);
+}
