@@ -186,6 +186,7 @@ function updateRoom(room) {
   $("currentword").textContent = room.word || "시작 단어 없음";
   $("timer").textContent = room.seconds ?? 20;
   $("gameTimer").textContent = formatTime(room.remainingGameSeconds);
+  updateTurnTimer(room);
 
   const isMyTurn = room.status === "playing" &&
     room.players[room.turn]?.id === socket.id;
