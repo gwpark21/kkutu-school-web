@@ -85,6 +85,49 @@ function submitWord() {
 function formatTime(seconds) {
   const safe = Math.max(0, seconds || 0);
   return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
+}function formatTime(seconds) {
+  const safe = Math.max(0, seconds || 0);
+  return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
+}
+
+// 여기부터 추가!
+let turnTimerMaximum = 20;
+let previousTimerSeconds = null;
+let previousTurnIndex = null;
+let previousRoomStatus = null;
+
+function updateTurnTimer(room) {
+  const seconds = Math.max(0, Number(room.seconds ?? 20));
+  const fill = $("turnTimerFill");
+
+  if (!fill) return;
+
+  const isPlaying = room.status === "playing";
+
+  const turnChanged = previousTurnIndex !== room.turn;
+  const timerReset =
+    previousTimerSeconds !== null &&
+    seconds > previousTimerSeconds;
+
+  if (isPlaying && (
+    previousRoomStatus !== "playing" ||
+    turnChanged ||
+    timerReset ||
+    previousTimerSeconds === null
+  )) {
+    turnTimerMaximum = Math.max(1, seconds);
+  }
+
+  const ratio = Math.max(0, Math.min(1, seconds / turnTimerMaximum));
+
+  fill.style.width = `${ratio * 100}%`;
+
+  fill.classList.toggle("warning", ratio <= 0.5 && ratio > 0.25);
+  fill.classList.toggle("danger", ratio <= 0.25);
+
+  previousTimerSeconds = seconds;
+  previousTurnIndex = room.turn;
+  previousRoomStatus = room.status;
 }
 
 function getCharacter(id) {
